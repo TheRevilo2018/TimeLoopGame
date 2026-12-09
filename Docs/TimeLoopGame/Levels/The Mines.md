@@ -1,0 +1,1 @@
+This level is a large labyrinthine cavern with many golems that could be sent in. These golems are miners that can be sent into the caves for gems and minerals. The problem is that there are evil creatures in the caves that want to kill the miners.  

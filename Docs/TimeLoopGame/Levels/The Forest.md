@@ -1,0 +1,1 @@
+You can send golems out to gather ingredients for potions and stuff. There are evil creatures in the forest.

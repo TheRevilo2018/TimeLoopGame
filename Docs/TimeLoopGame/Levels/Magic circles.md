@@ -1,0 +1,1 @@
+One of the core mechanics to this game could be the creation of complex energy matrices which cause the creation of certain effects.

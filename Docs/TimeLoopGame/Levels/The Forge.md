@@ -1,0 +1,1 @@
+The player must use fire magic and kinetic magic to melt and move metal to forge objects that can be used to put together the pieces of the ritual containment unit.  

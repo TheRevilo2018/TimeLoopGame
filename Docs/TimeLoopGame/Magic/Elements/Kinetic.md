@@ -1,0 +1,1 @@
+This form of magic allows the user to remotely move objects.

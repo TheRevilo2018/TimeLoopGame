@@ -1,0 +1,1 @@
+This is the ritual of power that caused the [[Catastrophe]].

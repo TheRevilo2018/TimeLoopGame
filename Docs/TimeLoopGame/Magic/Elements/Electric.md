@@ -1,0 +1,1 @@
+This form of magic is easiest to channel from one location to another with the least loss. It doesn't do much on it's own, but it can be converted to other forms.

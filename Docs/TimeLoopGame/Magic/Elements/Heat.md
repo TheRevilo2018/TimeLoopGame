@@ -1,0 +1,1 @@
+This form of magic is the most common byproduct of other forms and has the greatest effect on material properties. 
