@@ -6,13 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/XRRig.unity
+    path: Assets/Game/Scenes/Rig/XRRig.unity
     guid: 83fe36987d5dd0245b48eb7145a00b50
   - enabled: 1
-    path: Assets/Scenes/PocketDimension.unity
+    path: Assets/Game/Scenes/Pocket/PocketDimension.unity
     guid: 6eaa3ce59e040f0419ac366656575f5c
   - enabled: 1
-    path: Assets/Scenes/Sanctum.unity
+    path: Assets/Game/Scenes/Sanctum/Sanctum.unity
     guid: 8af8d3755a487db44976405bcd107587
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
