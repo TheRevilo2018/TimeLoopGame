@@ -3,76 +3,79 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class RecordedCharacterManger : MonoBehaviour
+namespace GreenRock.TimeWarp.Common.Recordable
 {
-    XRRecordCreator creator;
-    RecordedCharacterAnchor[] anchors;
-    readonly Dictionary<int, IReadOnlyList<XRFrame>> frames = new Dictionary<int, IReadOnlyList<XRFrame>>();
-    int anchorId;
-    int startingFrame, endingFrame, currentFrame;
-
-    public event EventHandler RecordingFinished;
-    
-    public bool Running { get; private set; } = false;
-
-    void Start()
+    public class RecordedCharacterManger : MonoBehaviour
     {
-        creator = FindAnyObjectByType<XRRecordCreator>();
-    }
+        XRRecordCreator creator;
+        RecordedCharacterAnchor[] anchors;
+        readonly Dictionary<int, IReadOnlyList<XRFrame>> frames = new Dictionary<int, IReadOnlyList<XRFrame>>();
+        int anchorId;
+        int startingFrame, endingFrame, currentFrame;
 
-    public void FixedUpdate()
-    {
-        if (Running)
+        public event EventHandler RecordingFinished;
+
+        public bool Running { get; private set; } = false;
+
+        void Start()
         {
-            currentFrame++;
-            if (currentFrame > endingFrame)
+            creator = FindAnyObjectByType<XRRecordCreator>();
+        }
+
+        public void FixedUpdate()
+        {
+            if (Running)
             {
-                creator.StopRecording();
-                frames[anchorId] = creator.Frames;
-                Running = false;
-                RecordingFinished?.Invoke(this, EventArgs.Empty);
+                currentFrame++;
+                if (currentFrame > endingFrame)
+                {
+                    creator.StopRecording();
+                    frames[anchorId] = creator.Frames;
+                    Running = false;
+                    RecordingFinished?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
-    }
 
-    public void StartScene()
-    {
-        anchors = FindObjectsByType<RecordedCharacterAnchor>();
-        foreach (var anchor in anchors)
+        public void StartScene()
         {
-            if (frames.ContainsKey(anchor.AnchorId))
+            anchors = FindObjectsByType<RecordedCharacterAnchor>();
+            foreach (var anchor in anchors)
             {
-                anchor.player.SetFrameList(frames[anchor.AnchorId]);
-            }
-            else
-            {
-                anchor.player.SetFrameList(new XRFrame[0]);
+                if (frames.ContainsKey(anchor.AnchorId))
+                {
+                    anchor.player.SetFrameList(frames[anchor.AnchorId]);
+                }
+                else
+                {
+                    anchor.player.SetFrameList(new XRFrame[0]);
+                }
             }
         }
-    }
 
-    public RecordedCharacterAnchor RecordAnchor(int anchorId)
-    {
-        var target = anchors.SingleOrDefault(x => x.AnchorId == anchorId);
-        if (target == null) throw new KeyNotFoundException("An anchor with ID " + anchorId + " cannot be found.");
-        this.anchorId = anchorId;
-
-        target.gameObject.SetActive(false);
-        return target;
-    }
-
-    public void PlayRecordings(int startingFrame, int endingFrame)
-    {
-        this.startingFrame = startingFrame;
-        this.endingFrame = endingFrame;
-        currentFrame = startingFrame;
-        creator.StartRecording();
-        Running = true;
-        foreach (var anchor in anchors)
+        public RecordedCharacterAnchor RecordAnchor(int anchorId)
         {
-            if (anchor.isActiveAndEnabled)
+            var target = anchors.SingleOrDefault(x => x.AnchorId == anchorId);
+            if (target == null) throw new KeyNotFoundException("An anchor with ID " + anchorId + " cannot be found.");
+            this.anchorId = anchorId;
+
+            target.gameObject.SetActive(false);
+            return target;
+        }
+
+        public void PlayRecordings(int startingFrame, int endingFrame)
+        {
+            this.startingFrame = startingFrame;
+            this.endingFrame = endingFrame;
+            currentFrame = startingFrame;
+            creator.StartRecording();
+            Running = true;
+            foreach (var anchor in anchors)
             {
-                anchor.player.PlayRecording();
+                if (anchor.isActiveAndEnabled)
+                {
+                    anchor.player.PlayRecording();
+                }
             }
         }
     }

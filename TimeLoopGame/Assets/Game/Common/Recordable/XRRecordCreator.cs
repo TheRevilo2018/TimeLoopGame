@@ -1,71 +1,81 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class XRRecordCreator : MonoBehaviour
+namespace GreenRock.TimeWarp.Common.Recordable
 {
-    public Transform head, rightHand, leftHand;
-    public InputActionReference rightSelect, rightActivate, leftSelect, leftActivate; 
-
-    private bool recording;
-    private List<XRFrame> frameList;
-
-    public IReadOnlyList<XRFrame> Frames => frameList;
-
-    public void StartRecording()
+    public interface IXRRecordCreator
     {
-        recording = true;
-        frameList = new List<XRFrame>();
+        IReadOnlyList<XRFrame> Frames { get; }
+
+        public void StartRecording();
+        void StopRecording();
     }
 
-    public void StopRecording()
+    public class XRRecordCreator : MonoBehaviour, IXRRecordCreator
     {
-        recording = false;
-    }
+        public Transform head, rightHand, leftHand;
+        public InputActionReference rightSelect, rightActivate, leftSelect, leftActivate;
 
-    private void FixedUpdate()
-    {
-        if (recording)
+        private bool recording;
+        private List<XRFrame> frameList;
+
+        public IReadOnlyList<XRFrame> Frames => frameList;
+
+        public void StartRecording()
         {
-            frameList.Add(getFrame());
+            recording = true;
+            frameList = new List<XRFrame>();
         }
-    }
 
-    private void OnEnable()
-    {
-        leftSelect.action.Enable();
-        leftActivate.action.Enable();
-        rightSelect.action.Enable();
-        rightActivate.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        leftSelect.action.Disable();
-        leftActivate.action.Disable();
-        rightSelect.action.Disable();
-        rightActivate.action.Disable();
-    }
-
-    private XRFrame getFrame()
-    {
-        return new XRFrame()
+        public void StopRecording()
         {
-            Head = new Pose(head.position, head.rotation),
-            LeftHand = getHandFrame(leftHand, leftSelect, leftActivate),
-            RightHand = getHandFrame(rightHand, rightSelect, rightActivate),
-        };
-    }
+            recording = false;
+        }
 
-    private HandFrame getHandFrame(Transform pose, InputActionReference select, InputActionReference activate)
-    {
-        return new HandFrame
+        private void FixedUpdate()
         {
-            Pose = new Pose(pose.position, pose.rotation),
+            if (recording)
+            {
+                frameList.Add(getFrame());
+            }
+        }
 
-            IsSelecting = select.action.ReadValue<float>() > 0,
-            IsActivating = activate.action.ReadValue<float>() > 0,
-        };
+        private void OnEnable()
+        {
+            leftSelect.action.Enable();
+            leftActivate.action.Enable();
+            rightSelect.action.Enable();
+            rightActivate.action.Enable();
+        }
+
+        private void OnDisable()
+        {
+            leftSelect.action.Disable();
+            leftActivate.action.Disable();
+            rightSelect.action.Disable();
+            rightActivate.action.Disable();
+        }
+
+        private XRFrame getFrame()
+        {
+            return new XRFrame()
+            {
+                Head = new Pose(head.position, head.rotation),
+                LeftHand = getHandFrame(leftHand, leftSelect, leftActivate),
+                RightHand = getHandFrame(rightHand, rightSelect, rightActivate),
+            };
+        }
+
+        private HandFrame getHandFrame(Transform pose, InputActionReference select, InputActionReference activate)
+        {
+            return new HandFrame
+            {
+                Pose = new Pose(pose.position, pose.rotation),
+
+                IsSelecting = select.action.ReadValue<float>() > 0,
+                IsActivating = activate.action.ReadValue<float>() > 0,
+            };
+        }
     }
 }
