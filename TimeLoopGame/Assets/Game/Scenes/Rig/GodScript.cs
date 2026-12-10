@@ -12,7 +12,7 @@ public class GodScript : MonoBehaviour
     private List<TeleportButton> buttonList;
     private Task loadingTask;
     private int golemId;
-    private const string MAIN_SCENE_PATH = "Scenes/PocketDimension";
+    private const string MAIN_SCENE_PATH = "Game/Scenes/Pocket/PocketDimension";
     private bool home = true;
 
     public void Start()

@@ -5,7 +5,7 @@ using SM = UnityEngine.SceneManagement.SceneManager;
 
 public class SceneLoader
 {
-    public string CoreSceneName { get; private set; } = "Scenes/XRRig";
+    public string CoreSceneName { get; private set; } = "Game/Scenes/Rig/XRRig";
     public string CurrentSceneName { get; set; } = null;
     public bool IsLoading { get; private set; }
     public bool HasScene { get => CurrentSceneName != null; }

@@ -173,7 +173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: ScenePath
-      value: Scenes/Sanctum
+      value: Game/Scenes/Sanctum/Sanctum
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: GolemIndex
@@ -238,7 +238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: ScenePath
-      value: Scenes/Sanctum
+      value: Game/Scenes/Sanctum/Sanctum
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: GolemIndex
@@ -303,7 +303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: ScenePath
-      value: Scenes/Sanctum
+      value: Game/Scenes/Sanctum/Sanctum
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: GolemIndex
@@ -884,7 +884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: ScenePath
-      value: Scenes/Sanctum
+      value: Game/Scenes/Sanctum/Sanctum
       objectReference: {fileID: 0}
     - target: {fileID: 1847383070900012663, guid: 035e01ee25cbafd44a94001d743ecdf2, type: 3}
       propertyPath: GolemIndex
