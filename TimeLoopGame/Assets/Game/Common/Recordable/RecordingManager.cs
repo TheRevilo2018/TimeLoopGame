@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Obsolete("RecordingCharacterManager is more flexible.")]
 public class RecordingManager : MonoBehaviour
 {
     public GameObject myPrefab;
