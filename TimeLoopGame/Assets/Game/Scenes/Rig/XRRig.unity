@@ -418,7 +418,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GodScript
   player: {fileID: 373574567}
   characterManger: {fileID: 1850974627}
-  blinkManager: {fileID: 0}
 --- !u!1 &120594184
 GameObject:
   m_ObjectHideFlags: 0

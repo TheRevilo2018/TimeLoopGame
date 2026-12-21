@@ -1,81 +1,90 @@
+using GreenRock.TimeWarp.Common.Recordable;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using System;
+using GreenRock.TimeWarp.Common.Exceptions;
 
-public class GodScript : MonoBehaviour
+namespace GreenRock.TimeWarp.Scenes.Rig
 {
-    public Transform player;
-    public RecordedCharacterManger characterManger;
-
-    private SceneLoader loader;
-    private List<TeleportButton> buttonList;
-    private Task loadingTask;
-    private int golemId;
-    private const string MAIN_SCENE_PATH = "Game/Scenes/Pocket/PocketDimension";
-    private bool home = true;
-
-    public void Start()
+    public class GodScript : MonoBehaviour
     {
-        loader = new SceneLoader();
-        characterManger.RecordingFinished += CharacterManger_RecordingFinished;
-        startLoadHome();
-    }
+        public Transform player;
+        public RecordedCharacterManagerBehaviour characterManger;
 
-    private void CharacterManger_RecordingFinished(object sender, System.EventArgs e)
-    {
-        startLoadHome();
-    }
+        private SceneLoader loader;
+        private List<TeleportButton> buttonList;
+        private Task loadingTask;
+        private int golemId;
+        private const string MAIN_SCENE_PATH = "Game/Scenes/Pocket/PocketDimension";
+        private bool home = true;
 
-    private void Button_teleportRequested(object sender, TeleportButton.TeleportArgs e)
-    {
-        if (!startLoad(e.ScenePath)) return;
-        golemId = e.GolemIndex;
-    }
-
-    private void Update()
-    {
-        if (loadingTask != null && loadingTask.IsCompleted)
+        public void Start()
         {
-            loadingTask = null;
-            if (home)
+            if (player == null) throw new UnityArgumentEmptyException(nameof(player));
+            if (characterManger == null) throw new UnityArgumentEmptyException(nameof(characterManger));
+
+            loader = new SceneLoader();
+            characterManger.Core.RecordingFinished += CharacterManger_RecordingFinished;
+            startLoadHome();
+        }
+
+        private void CharacterManger_RecordingFinished(object sender, System.EventArgs e)
+        {
+            startLoadHome();
+        }
+
+        private void Button_teleportRequested(object sender, TeleportButton.TeleportArgs e)
+        {
+            if (!startLoad(e.ScenePath)) return;
+            golemId = e.GolemIndex;
+        }
+
+        private void Update()
+        {
+            if (loadingTask != null && loadingTask.IsCompleted)
             {
-                buttonList = FindObjectsByType<TeleportButton>().ToList();
-                foreach (var button in buttonList)
+                loadingTask = null;
+                if (home)
                 {
-                    button.teleportRequested += Button_teleportRequested;
+                    buttonList = FindObjectsByType<TeleportButton>().ToList();
+                    foreach (var button in buttonList)
+                    {
+                        button.teleportRequested += Button_teleportRequested;
+                    }
+                    player.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
                 }
-                player.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-            }
-            else
-            {
-                characterManger.StartScene();
-                var anchor = characterManger.RecordAnchor(golemId);
-                player.transform.SetPositionAndRotation(anchor.transform.position, anchor.transform.rotation);
-                characterManger.PlayRecordings(0, 1000);
+                else
+                {
+                    characterManger.Core.LoadScene();
+                    var anchor = characterManger.Core.RecordAnchor(golemId);
+                    player.transform.SetPositionAndRotation(anchor.transform.position, anchor.transform.rotation);
+                    characterManger.Core.PlayRecordings(0);
+                }
             }
         }
-    }
 
-    private bool startLoad(string scenePath)
-    {
-        if (loadingTask != null) return false;
-
-        foreach (var button in buttonList)
+        private bool startLoad(string scenePath)
         {
-            button.teleportRequested -= Button_teleportRequested;
+            if (loadingTask != null) return false;
+
+            foreach (var button in buttonList)
+            {
+                button.teleportRequested -= Button_teleportRequested;
+            }
+
+            home = false;
+            loadingTask = loader.LoadScene(scenePath);
+            return true;
         }
 
-        home = false;
-        loadingTask = loader.LoadScene(scenePath);
-        return true;
-    }
-
-    private bool startLoadHome()
-    {
-        if (loadingTask != null) return false;
-        home = true;
-        loadingTask = loader.LoadScene(MAIN_SCENE_PATH);
-        return true;
+        private bool startLoadHome()
+        {
+            if (loadingTask != null) return false;
+            home = true;
+            loadingTask = loader.LoadScene(MAIN_SCENE_PATH);
+            return true;
+        }
     }
 }
