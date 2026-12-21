@@ -2,6 +2,9 @@ using GreenRock.TimeWarp.Common.Recordable;
 using NUnit.Framework;
 using NSubstitute;
 using System.Collections.Generic;
+using GreenRock.TimeWarp.File;
+using UnityEngine;
+using System;
 
 namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
 {
@@ -10,38 +13,150 @@ namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
         [Test]
         public void Constructor()
         {
-            IXRRecordCreator recordCreator = Substitute.For<IXRRecordCreator>();
-            IRecordCharacterManagerGateway gateway = Substitute.For<IRecordCharacterManagerGateway>();
+            TestStructure ts = new TestStructure();
+            ts.ConstructIut();
 
-            RecordedCharacterManager iut = new(recordCreator, gateway);
+            Assert.False(ts.iut.Running);
         }
 
         [Test]
         public void LoadScene_NoItems_NothingHappens()
         {
-            IXRRecordCreator recordCreator = Substitute.For<IXRRecordCreator>();
-            IRecordCharacterManagerGateway gateway = Substitute.For<IRecordCharacterManagerGateway>();
-            RecordedCharacterManager iut = new(recordCreator, gateway);
+            TestStructure ts = new TestStructure();
+            ts.ConstructIut();
 
-            iut.LoadScene();
+            ts.iut.LoadScene();
 
-            gateway.Received().GetAnchors();
+            ts.unityGateway.Received().GetAnchors();
         }
 
         [Test]
         public void LoadScene_OneItem_SetsEmptyList()
         {
-            IXRRecordCreator recordCreator = Substitute.For<IXRRecordCreator>();
-            IRecordCharacterManagerGateway gateway = Substitute.For<IRecordCharacterManagerGateway>();
-            IRecordedCharacterAnchor anchor = Substitute.For<IRecordedCharacterAnchor>();
-            RecordedCharacterManager iut = new(recordCreator, gateway);
-            gateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
 
             //Act
-            iut.LoadScene();
+            ts.iut.LoadScene();
 
             //Assert
             anchor.Player.Received().SetFrameList(Arg.Is<IReadOnlyList<XRFrame>>(x => x.Count == 0));
+        }
+
+        [Test]
+        public void LoadScene_ThreeMixed_SetsOneList()
+        {
+            TestStructure ts = new TestStructure();
+
+            TestAnchor recordedAnchor = new(1);
+            TestAnchor emptyAnchor = new(3);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { recordedAnchor, emptyAnchor });
+            ts.fileGateway.ReadAll().Returns(new[]
+            {
+                new XRFrameList(1, new XRFrame[] {new()}),
+                new XRFrameList(2, new XRFrame[] {new()}),
+            });
+            ts.ConstructIut();
+
+            //Act
+            ts.iut.LoadScene();
+
+            //Assert
+            recordedAnchor.Player.Received().SetFrameList(Arg.Is<IReadOnlyList<XRFrame>>(x => x.Count == 1));
+            emptyAnchor.Player.Received().SetFrameList(Arg.Is<IReadOnlyList<XRFrame>>(x => x.Count == 0));
+        }
+
+        [Test]
+        public void PlayRecordins_AnchorNotSet_StartsPlaying()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+
+            //Act
+            ts.iut.PlayRecordings(0);
+
+            //Assert
+            anchor.Player.Received().PlayRecording();
+            ts.recordCreator.DidNotReceive().StartRecording();
+            Assert.True(ts.iut.Running);
+        }
+
+        [Test]
+        public void PlayRecordins_AnchorSet_NotPlaying()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+
+            //Act
+            ts.iut.SetRecordAnchor(1);
+            ts.iut.PlayRecordings(0);
+
+            //Assert
+            anchor.Player.DidNotReceive().PlayRecording();
+            ts.recordCreator.Received().StartRecording();
+            Assert.True(ts.iut.Running);
+        }
+
+        [Test]
+        public void SetAnchor_AlreadyRecording_ThrowsException()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+
+            //Act
+            ts.iut.PlayRecordings(0);
+            Assert.Throws<InvalidOperationException>(() => ts.iut.SetRecordAnchor(1));
+        }
+
+
+        private class TestStructure
+        {
+            public IXRRecordCreator recordCreator;
+            public IRecordCharacterManagerGateway unityGateway;
+            public IFrameFileGateway fileGateway;
+
+            public RecordedCharacterManager iut;
+
+            public TestStructure()
+            {
+                recordCreator = Substitute.For<IXRRecordCreator>();
+                unityGateway = Substitute.For<IRecordCharacterManagerGateway>();
+                fileGateway = Substitute.For<IFrameFileGateway>();
+            }
+
+            public void ConstructIut()
+            {
+                iut = new(recordCreator, unityGateway, fileGateway);
+            }
+        }
+
+
+        private class TestAnchor : IRecordedCharacterAnchor
+        {
+            public TestAnchor(int anchorId)
+            {
+                AnchorId = anchorId;
+                Player = Substitute.For<IXRRecordPlayer>();
+            }
+
+            public int AnchorId { get; }
+
+            public IXRRecordPlayer Player { get; }
+
+            public Transform Transform => throw new System.NotImplementedException();
+
+            public bool IsActive { get; set; } = true;
         }
     }
 }

@@ -1,3 +1,4 @@
+using GreenRock.TimeWarp.File;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ namespace GreenRock.TimeWarp.Common.Recordable
 
         private void Awake()
         {
-            Core = new RecordedCharacterManager(FindAnyObjectByType<XRRecordCreator>(), this);
+            Core = new RecordedCharacterManager(FindAnyObjectByType<XRRecordCreator>(), this, new FrameFileGateway());
         }
     }
 
@@ -28,7 +29,8 @@ namespace GreenRock.TimeWarp.Common.Recordable
     public class RecordedCharacterManager
     {
         IXRRecordCreator creator;
-        IRecordCharacterManagerGateway gateway;
+        IRecordCharacterManagerGateway unityGateway;
+        IFrameFileGateway fileGateway;
 
         IRecordedCharacterAnchor[] anchors;
         readonly Dictionary<int, IReadOnlyList<XRFrame>> frames = new Dictionary<int, IReadOnlyList<XRFrame>>();
@@ -38,15 +40,25 @@ namespace GreenRock.TimeWarp.Common.Recordable
 
         public bool Running { get; private set; } = false;
 
-        public RecordedCharacterManager(IXRRecordCreator creator, IRecordCharacterManagerGateway gateway)
+        public RecordedCharacterManager(
+            IXRRecordCreator creator,
+            IRecordCharacterManagerGateway unityGateway,
+            IFrameFileGateway fileGateway)
         {
             this.creator = creator;
-            this.gateway = gateway;
+            this.unityGateway = unityGateway;
+            this.fileGateway = fileGateway;
+
+            var frameLists = fileGateway.ReadAll();
+            foreach (var frame in frameLists)
+            {
+                frames.Add(frame.AnchorId, frame.Frames);
+            }
         }
 
         public void StopRecording()
         {
-            if (Running)
+            if (Running || anchorId < 0)
             {
                 creator.StopRecording();
                 frames[anchorId] = creator.Frames;
@@ -57,7 +69,7 @@ namespace GreenRock.TimeWarp.Common.Recordable
 
         public void LoadScene()
         {
-            anchors = gateway.GetAnchors();
+            anchors = unityGateway.GetAnchors();
             foreach (var anchor in anchors)
             {
                 if (frames.ContainsKey(anchor.AnchorId))
@@ -69,10 +81,13 @@ namespace GreenRock.TimeWarp.Common.Recordable
                     anchor.Player.SetFrameList(new XRFrame[0]);
                 }
             }
+            anchorId = -1;
         }
 
-        public IRecordedCharacterAnchor RecordAnchor(int anchorId)
+        public IRecordedCharacterAnchor SetRecordAnchor(int anchorId)
         {
+            if (Running) throw new InvalidOperationException("Cannot set a new record anchor while the recording is running.");
+
             var target = anchors.SingleOrDefault(x => x.AnchorId == anchorId) ?? throw new KeyNotFoundException("An anchor with ID " + anchorId + " cannot be found.");
             this.anchorId = anchorId;
 
@@ -82,7 +97,10 @@ namespace GreenRock.TimeWarp.Common.Recordable
 
         public void PlayRecordings(int startFrame)
         {
-            creator.StartRecording();
+            if (anchorId >= 0)
+            {
+                creator.StartRecording();
+            }
             Running = true;
             foreach (var anchor in anchors)
             {

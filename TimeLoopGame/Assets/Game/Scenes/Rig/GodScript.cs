@@ -58,9 +58,9 @@ namespace GreenRock.TimeWarp.Scenes.Rig
                 else
                 {
                     characterManger.Core.LoadScene();
-                    var anchor = characterManger.Core.RecordAnchor(golemId);
+                    var anchor = characterManger.Core.SetRecordAnchor(golemId);
                     player.transform.SetPositionAndRotation(anchor.Transform.position, anchor.Transform.rotation);
-                    characterManger.Core.PlayRecordings(0);
+                    characterManger.Core.  PlayRecordings(0);
                 }
             }
         }
