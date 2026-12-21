@@ -1,5 +1,3 @@
-
-
 using System;
 
 namespace GreenRock.TimeWarp.Common.Exceptions

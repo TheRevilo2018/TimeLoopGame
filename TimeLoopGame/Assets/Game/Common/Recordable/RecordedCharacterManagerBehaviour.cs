@@ -76,7 +76,7 @@ namespace GreenRock.TimeWarp.Common.Recordable
             var target = anchors.SingleOrDefault(x => x.AnchorId == anchorId) ?? throw new KeyNotFoundException("An anchor with ID " + anchorId + " cannot be found.");
             this.anchorId = anchorId;
 
-            target.gameObject.SetActive(false);
+            target.IsActive = false;
             return target;
         }
 
@@ -86,7 +86,7 @@ namespace GreenRock.TimeWarp.Common.Recordable
             Running = true;
             foreach (var anchor in anchors)
             {
-                if (anchor.isActiveAndEnabled)
+                if (anchor.IsActive)
                 {
                     anchor.Player.PlayRecording();
                 }
