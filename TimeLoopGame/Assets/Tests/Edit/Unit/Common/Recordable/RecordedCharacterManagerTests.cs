@@ -1,6 +1,7 @@
 using GreenRock.TimeWarp.Common.Recordable;
 using NUnit.Framework;
 using NSubstitute;
+using System.Collections.Generic;
 
 namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
 {
@@ -32,12 +33,15 @@ namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
         {
             IXRRecordCreator recordCreator = Substitute.For<IXRRecordCreator>();
             IRecordCharacterManagerGateway gateway = Substitute.For<IRecordCharacterManagerGateway>();
+            IRecordedCharacterAnchor anchor = Substitute.For<IRecordedCharacterAnchor>();
             RecordedCharacterManager iut = new(recordCreator, gateway);
-            gateway.GetAnchors().Returns(new RecordedCharacterAnchor[] { new RecordedCharacterAnchor() });
+            gateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
 
+            //Act
             iut.LoadScene();
 
-            gateway.Received().GetAnchors();
+            //Assert
+            anchor.Player.Received().SetFrameList(Arg.Is<IReadOnlyList<XRFrame>>(x => x.Count == 0));
         }
     }
 }
