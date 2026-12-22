@@ -58,13 +58,14 @@ namespace GreenRock.TimeWarp.Common.Recordable
 
         public void StopRecording()
         {
-            if (Running || anchorId < 0)
+            if (Running && anchorId >= 0)
             {
                 creator.StopRecording();
                 frames[anchorId] = creator.Frames;
-                Running = false;
-                RecordingFinished?.Invoke(this, EventArgs.Empty);
+                fileGateway.Write(anchorId, creator.Frames);
             }
+            Running = false;
+            RecordingFinished?.Invoke(this, EventArgs.Empty);
         }
 
         public void LoadScene()

@@ -119,6 +119,64 @@ namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
             Assert.Throws<InvalidOperationException>(() => ts.iut.SetRecordAnchor(1));
         }
 
+        [Test]
+        public void StopRecording_AnchorSet_WritesResult()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+            ts.iut.SetRecordAnchor(1);
+            ts.iut.PlayRecordings(0);
+
+            //Act
+            ts.iut.StopRecording();
+
+            //Assert
+            ts.recordCreator.Received().StopRecording();
+            ts.fileGateway.Received().Write(1, Arg.Any<IReadOnlyList<XRFrame>>());
+            Assert.False(ts.iut.Running);
+        }
+
+        [Test]
+        public void StopRecording_AnchorNotSet_DoesNotWriteResult()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+            ts.iut.PlayRecordings(0);
+
+            //Act
+            ts.iut.StopRecording();
+
+            //Assert
+            ts.recordCreator.DidNotReceive().StopRecording();
+            ts.fileGateway.DidNotReceiveWithAnyArgs().Write(1, null);
+            Assert.False(ts.iut.Running);
+        }
+
+        [Test]
+        public void StopRecording_NotStarted_DoesNotWriteResult()
+        {
+            TestStructure ts = new();
+            TestAnchor anchor = new(1);
+            ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { anchor });
+            ts.ConstructIut();
+            ts.iut.LoadScene();
+            ts.iut.SetRecordAnchor(1);
+
+            //Act
+            ts.iut.StopRecording();
+
+            //Assert
+            ts.recordCreator.DidNotReceive().StopRecording();
+            ts.fileGateway.DidNotReceiveWithAnyArgs().Write(1, null);
+            Assert.False(ts.iut.Running);
+        }
+
 
         private class TestStructure
         {

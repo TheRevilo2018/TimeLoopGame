@@ -1,30 +1,59 @@
-
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Xml.Serialization;
 using UnityEngine;
 
 namespace GreenRock.TimeWarp.File
 {
     public class FrameFileGateway : IFrameFileGateway
     {
+        readonly string framePath;
+        readonly XmlSerializer serializer;
+
+        public FrameFileGateway()
+        {
+            framePath = Path.Combine(Application.persistentDataPath, "SaveFiles", "Slot1", "MotionFrames");
+            serializer = new XmlSerializer(typeof(XRFrameList));
+        }
+
         public IReadOnlyList<XRFrame> Read(int anchorId)
         {
-            throw new NotImplementedException();
+            return read(getPath(anchorId)).Frames;
         }
 
         public IReadOnlyList<XRFrameList> ReadAll()
         {
-            throw new NotImplementedException();
+            var files = Directory.EnumerateFiles(framePath);
+            List<XRFrameList> frames = new List<XRFrameList>();
+            foreach(var file in files)
+            {
+                frames.Add(read(file));
+            }
+            return frames;
         }
 
-        public bool Write(int anchorId, IReadOnlyList<XRFrame> frameList)
+        public void Write(int anchorId, IReadOnlyList<XRFrame> frameList)
         {
-            throw new NotImplementedException();
+            var itemToWrite = new XRFrameList(anchorId, frameList);
+            Write(itemToWrite);
         }
 
-        public bool Write(XRFrameList frameList)
+        public void Write(XRFrameList frameList)
         {
-            throw new NotImplementedException();
+            FileStream stream = System.IO.File.OpenWrite(getPath(frameList.AnchorId));
+            serializer.Serialize(stream, frameList);
+        }
+
+        private string getPath(int anchorId)
+        {
+            return Path.Combine(framePath, "frames" + anchorId + ".xml");
+        }
+
+        private XRFrameList read(string filePath)
+        {
+            FileStream stream = System.IO.File.OpenRead(filePath);
+            return serializer.Deserialize(stream) as XRFrameList;
         }
     }
 
@@ -44,8 +73,8 @@ namespace GreenRock.TimeWarp.File
 
     public interface IFrameFileGateway
     {
-        bool Write(int anchorId, IReadOnlyList<XRFrame> frameList);
-        bool Write(XRFrameList frameList);
+        void Write(int anchorId, IReadOnlyList<XRFrame> frameList);
+        void Write(XRFrameList frameList);
         IReadOnlyList<XRFrame> Read(int anchorId);
         IReadOnlyList<XRFrameList> ReadAll();
     }
