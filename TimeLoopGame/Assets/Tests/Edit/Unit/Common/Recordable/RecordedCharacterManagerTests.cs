@@ -55,8 +55,8 @@ namespace GreenRock.TimeWarp.Test.Edit.Common.Recordable
             ts.unityGateway.GetAnchors().Returns(new IRecordedCharacterAnchor[] { recordedAnchor, emptyAnchor });
             ts.fileGateway.ReadAll().Returns(new[]
             {
-                new XRFrameList(1, new XRFrame[] {new()}),
-                new XRFrameList(2, new XRFrame[] {new()}),
+                new XRFrameList(1, new List<XRFrame>() {new()}),
+                new XRFrameList(2, new List<XRFrame>() {new()}),
             });
             ts.ConstructIut();
 

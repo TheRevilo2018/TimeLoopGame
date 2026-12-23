@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Xml.Serialization;
 using UnityEngine;
 
@@ -24,6 +25,8 @@ namespace GreenRock.TimeWarp.File
 
         public IReadOnlyList<XRFrameList> ReadAll()
         {
+            if (!Directory.Exists(framePath)) Directory.CreateDirectory(framePath);
+
             var files = Directory.EnumerateFiles(framePath);
             List<XRFrameList> frames = new List<XRFrameList>();
             foreach(var file in files)
@@ -35,7 +38,7 @@ namespace GreenRock.TimeWarp.File
 
         public void Write(int anchorId, IReadOnlyList<XRFrame> frameList)
         {
-            var itemToWrite = new XRFrameList(anchorId, frameList);
+            var itemToWrite = new XRFrameList(anchorId, frameList.ToList());
             Write(itemToWrite);
         }
 
@@ -60,14 +63,16 @@ namespace GreenRock.TimeWarp.File
 
     public class XRFrameList
     {
-        public XRFrameList(int anchorId, IReadOnlyList<XRFrame> frames)
+        public XRFrameList(int anchorId, List<XRFrame> frames)
         {
             AnchorId = anchorId;
             Frames = frames;
         }
 
-        public int AnchorId { get; }
-        public IReadOnlyList<XRFrame> Frames { get; }
+        public XRFrameList() { }
+
+        public int AnchorId { get; set; } = -1;
+        public List<XRFrame> Frames { get; set; } = new List<XRFrame>();
     }
 
 
