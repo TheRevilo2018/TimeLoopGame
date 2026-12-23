@@ -765,6 +765,7 @@ GameObject:
   - component: {fileID: 373574566}
   - component: {fileID: 373574565}
   - component: {fileID: 373574568}
+  - component: {fileID: 373574569}
   m_Layer: 6
   m_Name: XR Origin (VR)
   m_TagString: Untagged
@@ -846,6 +847,40 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!114 &373574569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373574564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d68d095a38effc45a46902609efe6fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::GreenRock.TimeWarp.Player
+  recordingBehaviour: {fileID: 1850974627}
+  primaryButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Primary Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: d7e298df-8a30-4d6e-8b08-feb22d5865ee
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: cc919a8a-d619-40f5-9758-780f330c6178
+        m_Path: <XRController>{RightHand}/{PrimaryButton}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Primary Button
+        m_Flags: 0
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
 --- !u!1 &430918936
 GameObject:
   m_ObjectHideFlags: 0

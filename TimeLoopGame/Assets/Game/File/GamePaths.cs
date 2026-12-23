@@ -5,7 +5,7 @@ namespace GreenRock.TimeWarp.File
 {
     public static class GamePaths
     {
-        public static int SaveSlotNum { get; set; } = 0;
+        public static int SaveSlotNum { get; set; } = 1;
 
         public static string GetActiveSlotPath()
         {

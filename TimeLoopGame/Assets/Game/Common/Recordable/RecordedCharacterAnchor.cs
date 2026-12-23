@@ -1,3 +1,4 @@
+using GreenRock.TimeWarp.Common.Exceptions;
 using UnityEngine;
 
 namespace GreenRock.TimeWarp.Common.Recordable
@@ -17,6 +18,12 @@ namespace GreenRock.TimeWarp.Common.Recordable
         }
 
         public Transform Transform => transform;
+
+        private void Awake()
+        {
+            if (anchorId == -1) throw new UnityArgumentEmptyException(nameof(anchorId));
+            if (player == null) throw new UnityArgumentEmptyException(nameof(player));
+        }
     }
 
     public interface IRecordedCharacterAnchor

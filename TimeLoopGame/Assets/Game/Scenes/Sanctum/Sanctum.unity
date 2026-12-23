@@ -400,6 +400,10 @@ PrefabInstance:
       propertyPath: AnchorId
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
+      propertyPath: anchorId
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -461,6 +465,10 @@ PrefabInstance:
       propertyPath: AnchorId
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
+      propertyPath: anchorId
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -520,6 +528,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
       propertyPath: AnchorId
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
+      propertyPath: anchorId
       value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -852,6 +864,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
       propertyPath: AnchorId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993522806646523955, guid: 925b5cdb4ace70c409e8fbbc77bb3561, type: 3}
+      propertyPath: anchorId
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
