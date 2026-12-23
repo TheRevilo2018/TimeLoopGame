@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
-using UnityEngine;
 
 namespace GreenRock.TimeWarp.File
 {
@@ -14,7 +12,7 @@ namespace GreenRock.TimeWarp.File
 
         public FrameFileGateway()
         {
-            framePath = Path.Combine(Application.persistentDataPath, "SaveFiles", "Slot1", "MotionFrames");
+            framePath = Path.Combine(GamePaths.GetActiveSlotPath(), "MotionFrames");
             serializer = new XmlSerializer(typeof(XRFrameList));
         }
 
