@@ -1,6 +1,10 @@
-
-- Write tests for the time warp
-- Make it so the recordings can die
+- Make it so the recordings can die and be damaged
+	- Create separate heads and hands 
+	- Give the heads and hands stats 
+		- temperature, melting point
+		- structure, hardness
+		- strength, speed
+		- power
 - Create the catastrophe such that it stops the recordings
 - Create magic system
 	- set up gestures

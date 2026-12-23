@@ -27,12 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TODO.md",
+                "file": "Mechanics/Materials.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "TODO"
+              "title": "Materials"
             }
           }
         ],
@@ -205,26 +208,27 @@
   },
   "active": "f37f099faa35e606",
   "lastOpenFiles": [
+    "TODO.md",
+    "Mechanics/Materials.md",
+    "Places/Tower/Tower of Light.md",
+    "Places/Tower/Inner Sanctum.md",
+    "Levels/The Forge.md",
     "Events/Catastrophe.md",
     "Events/Power Ritual.md",
     "Levels/Magic circles.md",
-    "TODO.md",
-    "Levels/The Forge.md",
     "Levels/The Forest.md",
     "Levels/The Mines.md",
     "Mechanics/Untitled",
     "Levels",
-    "Places/Tower/Inner Sanctum.md",
     "Characters/Apprentice.md",
-    "Magic/Elements/Chemical.md",
-    "Magic/Elements/Electric.md",
+    "Mechanics/Magic/Chemical.md",
+    "Mechanics/Magic/Electric.md",
     "Events/Second Sun.md",
-    "Magic/Elements/Light.md",
-    "Magic/Elements/Heat.md",
-    "Magic/Elements/Kinetic.md",
-    "Places/Tower/Tower of Light.md",
-    "Magic/Elements",
-    "Magic",
+    "Mechanics/Magic/Light.md",
+    "Mechanics/Magic/Heat.md",
+    "Mechanics/Magic/Kinetic.md",
+    "Mechanics/Magic",
+    "Mechanics",
     "Characters/Toulak Marsh.md",
     "Places/Tower",
     "Places",
