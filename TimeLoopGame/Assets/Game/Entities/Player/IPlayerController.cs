@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace GreenRock.TimeWarp.Entity
+namespace GreenRock.TimeWarp.Entities.Player
 {
-    public interface ICharacterControl
+    public interface IPlayerController
     {
         IHeadController Head { get; }
         IHandController RightHand { get; }
