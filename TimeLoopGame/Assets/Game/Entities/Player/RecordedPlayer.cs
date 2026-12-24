@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using GreenRock.TimeWarp.Common.Exceptions;
 
 namespace GreenRock.TimeWarp.Entities.Player
 {
@@ -11,18 +12,18 @@ namespace GreenRock.TimeWarp.Entities.Player
         public Transform head, rightHand, leftHand;
         public XRInputDeviceButtonRecorded rightSelect, rightActivate, leftSelect, leftActivate;
 
-        private HeadPlayer headplayer;
-        private HandPlayer right, left;
-
         private bool running;
         private IReadOnlyList<XRFrame> frameList;
         private int frameIndex = 0;
 
-        public IHeadController Head => throw new NotImplementedException();
+        private HeadPlayer headplayer;
+        public IHeadController Head => headplayer;
 
-        public IHandController RightHand => throw new NotImplementedException();
+        private HandPlayer right;
+        public IHandController RightHand => right;
 
-        public IHandController LeftHand => throw new NotImplementedException();
+        private HandPlayer left;
+        public IHandController LeftHand => left;
 
         public void SetFrameList(IReadOnlyList<XRFrame> frameList)
         {
@@ -48,6 +49,10 @@ namespace GreenRock.TimeWarp.Entities.Player
 
         private void Start()
         {
+            if (head == null) throw new UnityArgumentEmptyException(nameof(head));
+            if (right == null) throw new UnityArgumentEmptyException(nameof(right));
+            if (left == null) throw new UnityArgumentEmptyException(nameof(left));
+
             headplayer = new HeadPlayer(head);
             right = new HandPlayer(rightHand);
             left = new HandPlayer(leftHand);
